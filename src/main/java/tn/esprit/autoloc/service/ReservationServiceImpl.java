@@ -49,10 +49,12 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public ReservationDTO addReservation(ReservationDTO reservationDTO) {
         if (reservationDTO.getIdVehicule() != null && !vehiculeRepository.existsById(reservationDTO.getIdVehicule())) {
-            throw new ResourceNotFoundException("Véhicule non trouvé avec l'identifiant : " + reservationDTO.getIdVehicule());
+            throw new ResourceNotFoundException(
+                    "Véhicule non trouvé avec l'identifiant : " + reservationDTO.getIdVehicule());
         }
         if (reservationDTO.getIdClient() != null && !clientRepository.existsById(reservationDTO.getIdClient())) {
-            throw new ResourceNotFoundException("Client non trouvé avec l'identifiant : " + reservationDTO.getIdClient());
+            throw new ResourceNotFoundException(
+                    "Client non trouvé avec l'identifiant : " + reservationDTO.getIdClient());
         }
         Reservation reservation = reservationMapper.toEntity(reservationDTO);
         Reservation saved = reservationRepository.save(reservation);
@@ -61,14 +63,18 @@ public class ReservationServiceImpl implements IReservationService {
 
     @Override
     public ReservationDTO updateReservation(ReservationDTO reservationDTO) {
-        if (reservationDTO.getIdReservation() == null || !reservationRepository.existsById(reservationDTO.getIdReservation())) {
-            throw new ResourceNotFoundException("Réservation non trouvée avec l'identifiant : " + reservationDTO.getIdReservation());
+        if (reservationDTO.getIdReservation() == null
+                || !reservationRepository.existsById(reservationDTO.getIdReservation())) {
+            throw new ResourceNotFoundException(
+                    "Réservation non trouvée avec l'identifiant : " + reservationDTO.getIdReservation());
         }
         if (reservationDTO.getIdVehicule() != null && !vehiculeRepository.existsById(reservationDTO.getIdVehicule())) {
-            throw new ResourceNotFoundException("Véhicule non trouvé avec l'identifiant : " + reservationDTO.getIdVehicule());
+            throw new ResourceNotFoundException(
+                    "Véhicule non trouvé avec l'identifiant : " + reservationDTO.getIdVehicule());
         }
         if (reservationDTO.getIdClient() != null && !clientRepository.existsById(reservationDTO.getIdClient())) {
-            throw new ResourceNotFoundException("Client non trouvé avec l'identifiant : " + reservationDTO.getIdClient());
+            throw new ResourceNotFoundException(
+                    "Client non trouvé avec l'identifiant : " + reservationDTO.getIdClient());
         }
         Reservation reservation = reservationMapper.toEntity(reservationDTO);
         Reservation updated = reservationRepository.save(reservation);
@@ -78,7 +84,8 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public ReservationDTO retrieveReservation(Long idReservation) {
         Reservation reservation = reservationRepository.findById(idReservation)
-                .orElseThrow(() -> new ResourceNotFoundException("Réservation non trouvée avec l'identifiant : " + idReservation));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Réservation non trouvée avec l'identifiant : " + idReservation));
         return reservationMapper.toDto(reservation);
     }
 
@@ -94,10 +101,12 @@ public class ReservationServiceImpl implements IReservationService {
     @Transactional
     public ReservationResponseDTO affecterReservationAClient(Long idReservation, String nom, String prenom) {
         Reservation reservation = reservationRepository.findById(idReservation)
-                .orElseThrow(() -> new ResourceNotFoundException("Réservation non trouvée avec l'identifiant : " + idReservation));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Réservation non trouvée avec l'identifiant : " + idReservation));
 
         Client client = clientRepository.findFirstByNomAndPrenom(nom, prenom)
-                .orElseThrow(() -> new ResourceNotFoundException("Client non trouvé avec le nom : '" + nom + "' et prénom : '" + prenom + "'"));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Client non trouvé avec le nom : '" + nom + "' et prénom : '" + prenom + "'"));
 
         reservation.setClient(client);
         Reservation savedReservation = reservationRepository.save(reservation);
@@ -110,10 +119,12 @@ public class ReservationServiceImpl implements IReservationService {
     @Transactional
     public ReservationResponseDTO creerReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO) {
         Vehicule vehicule = vehiculeRepository.findById(requestDTO.getIdVehicule())
-                .orElseThrow(() -> new ResourceNotFoundException("Véhicule non trouvé avec l'identifiant : " + requestDTO.getIdVehicule()));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Véhicule non trouvé avec l'identifiant : " + requestDTO.getIdVehicule()));
 
         Client client = clientRepository.findById(requestDTO.getIdClient())
-                .orElseThrow(() -> new ResourceNotFoundException("Client non trouvé avec l'identifiant : " + requestDTO.getIdClient()));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Client non trouvé avec l'identifiant : " + requestDTO.getIdClient()));
 
         Reservation reservation = new Reservation();
         reservation.setDateDebut(requestDTO.getDateDebut());
@@ -135,12 +146,19 @@ public class ReservationServiceImpl implements IReservationService {
 
         Contrat contrat = new Contrat();
         contrat.setReservation(savedReservation);
-        contrat.setDateSignature(requestDTO.getDateSignature() != null ? requestDTO.getDateSignature() : LocalDate.now());
+        contrat.setDateSignature(
+                requestDTO.getDateSignature() != null ? requestDTO.getDateSignature() : LocalDate.now());
         contrat.setValide(requestDTO.getValide() != null ? requestDTO.getValide() : Boolean.TRUE);
         contrat.setMontantTotal(montantTotal);
 
         Contrat savedContrat = contratRepository.save(contrat);
 
         return reservationMapper.toResponseDto(savedReservation, savedContrat);
+    }
+
+    @Override
+    @Transactional
+    public ReservationResponseDTO affecterReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO) {
+        return creerReservationEtContratAssocie(requestDTO);
     }
 }

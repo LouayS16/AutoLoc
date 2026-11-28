@@ -25,7 +25,7 @@ public class ContratController {
 
     @Operation(summary = "Récupérer tous les contrats", description = "Retourne la liste complète de tous les contrats de location")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Liste des contrats récupérée avec succès")
+            @ApiResponse(responseCode = "200", description = "Liste des contrats récupérée avec succès")
     })
     @GetMapping
     public List<ContratDTO> retrieveAllContrats() {
@@ -34,8 +34,8 @@ public class ContratController {
 
     @Operation(summary = "Récupérer un contrat par ID", description = "Retourne les détails d'un contrat en fonction de son identifiant")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Contrat trouvé avec succès"),
-        @ApiResponse(responseCode = "404", description = "Contrat non trouvé")
+            @ApiResponse(responseCode = "200", description = "Contrat trouvé avec succès"),
+            @ApiResponse(responseCode = "404", description = "Contrat non trouvé")
     })
     @GetMapping("/{id}")
     public ContratDTO retrieveContrat(@PathVariable("id") Long id) {
@@ -44,8 +44,8 @@ public class ContratController {
 
     @Operation(summary = "Ajouter un nouveau contrat", description = "Crée et enregistre un nouveau contrat de location")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "201", description = "Contrat créé avec succès"),
-        @ApiResponse(responseCode = "400", description = "Données du contrat invalides")
+            @ApiResponse(responseCode = "201", description = "Contrat créé avec succès"),
+            @ApiResponse(responseCode = "400", description = "Données du contrat invalides")
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -55,12 +55,13 @@ public class ContratController {
 
     @Operation(summary = "Mettre à jour un contrat", description = "Met à jour les informations d'un contrat existant")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Contrat mis à jour avec succès"),
-        @ApiResponse(responseCode = "400", description = "Données du contrat invalides"),
-        @ApiResponse(responseCode = "404", description = "Contrat non trouvé")
+            @ApiResponse(responseCode = "200", description = "Contrat mis à jour avec succès"),
+            @ApiResponse(responseCode = "400", description = "Données du contrat invalides"),
+            @ApiResponse(responseCode = "404", description = "Contrat non trouvé")
     })
-    @PutMapping({"", "/{id}"})
-    public ContratDTO updateContrat(@Valid @RequestBody ContratDTO contratDTO, @PathVariable(name = "id", required = false) Long id) {
+    @PutMapping({ "", "/{id}" })
+    public ContratDTO updateContrat(@Valid @RequestBody ContratDTO contratDTO,
+            @PathVariable(name = "id", required = false) Long id) {
         if (id != null) {
             contratDTO.setIdContrat(id);
         }
@@ -69,8 +70,8 @@ public class ContratController {
 
     @Operation(summary = "Supprimer un contrat", description = "Supprime un contrat selon son identifiant")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "204", description = "Contrat supprimé avec succès"),
-        @ApiResponse(responseCode = "404", description = "Contrat non trouvé")
+            @ApiResponse(responseCode = "204", description = "Contrat supprimé avec succès"),
+            @ApiResponse(responseCode = "404", description = "Contrat non trouvé")
     })
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -80,10 +81,10 @@ public class ContratController {
 
     @Operation(summary = "Affecter un contrat à une réservation", description = "Crée ou met à jour le contrat associé à une réservation définie par ses dates de début et de fin")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Contrat affecté à la réservation avec succès"),
-        @ApiResponse(responseCode = "404", description = "Réservation non trouvée pour la période spécifiée")
+            @ApiResponse(responseCode = "200", description = "Contrat affecté à la réservation avec succès"),
+            @ApiResponse(responseCode = "404", description = "Réservation non trouvée pour la période spécifiée")
     })
-    @PostMapping("/affecter-reservation")
+    @PostMapping("/affecterContratAReservation")
     public ContratDTO affecterContratAReservation(
             @RequestParam("dateSignature") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateSignature,
             @RequestParam("dateDebut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,

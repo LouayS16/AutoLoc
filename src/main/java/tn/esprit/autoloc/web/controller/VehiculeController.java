@@ -15,7 +15,7 @@ import java.util.List;
 
 @Tag(name = "Véhicules", description = "API de gestion du parc de véhicules")
 @RestController
-@RequestMapping({"/api/vehicules", "/vehicules"})
+@RequestMapping("/api/vehicules")
 public class VehiculeController {
 
     @Autowired
@@ -23,7 +23,7 @@ public class VehiculeController {
 
     @Operation(summary = "Récupérer tous les véhicules", description = "Retourne la liste complète de tous les véhicules du parc")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Liste des véhicules récupérée avec succès")
+            @ApiResponse(responseCode = "200", description = "Liste des véhicules récupérée avec succès")
     })
     @GetMapping
     public List<VehiculeDTO> retrieveAllVehicules() {
@@ -32,8 +32,8 @@ public class VehiculeController {
 
     @Operation(summary = "Récupérer un véhicule par ID", description = "Retourne les détails d'un véhicule selon son identifiant")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Véhicule trouvé avec succès"),
-        @ApiResponse(responseCode = "404", description = "Véhicule non trouvé")
+            @ApiResponse(responseCode = "200", description = "Véhicule trouvé avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule non trouvé")
     })
     @GetMapping("/{id}")
     public VehiculeDTO retrieveVehicule(@PathVariable("id") Long id) {
@@ -42,8 +42,8 @@ public class VehiculeController {
 
     @Operation(summary = "Ajouter un véhicule", description = "Crée et enregistre un nouveau véhicule dans le parc")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "201", description = "Véhicule créé avec succès"),
-        @ApiResponse(responseCode = "400", description = "Données de véhicule invalides")
+            @ApiResponse(responseCode = "201", description = "Véhicule créé avec succès"),
+            @ApiResponse(responseCode = "400", description = "Données de véhicule invalides")
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -53,12 +53,13 @@ public class VehiculeController {
 
     @Operation(summary = "Mettre à jour un véhicule", description = "Met à jour les informations d'un véhicule existant")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Véhicule mis à jour avec succès"),
-        @ApiResponse(responseCode = "400", description = "Données de véhicule invalides"),
-        @ApiResponse(responseCode = "404", description = "Véhicule non trouvé")
+            @ApiResponse(responseCode = "200", description = "Véhicule mis à jour avec succès"),
+            @ApiResponse(responseCode = "400", description = "Données de véhicule invalides"),
+            @ApiResponse(responseCode = "404", description = "Véhicule non trouvé")
     })
-    @PutMapping({"", "/{id}"})
-    public VehiculeDTO updateVehicule(@Valid @RequestBody VehiculeDTO vehiculeDTO, @PathVariable(name = "id", required = false) Long id) {
+    @PutMapping({ "", "/{id}" })
+    public VehiculeDTO updateVehicule(@Valid @RequestBody VehiculeDTO vehiculeDTO,
+            @PathVariable(name = "id", required = false) Long id) {
         if (id != null) {
             vehiculeDTO.setIdVehicule(id);
         }
@@ -67,8 +68,8 @@ public class VehiculeController {
 
     @Operation(summary = "Supprimer un véhicule", description = "Supprime un véhicule selon son identifiant")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "204", description = "Véhicule supprimé avec succès"),
-        @ApiResponse(responseCode = "404", description = "Véhicule non trouvé")
+            @ApiResponse(responseCode = "204", description = "Véhicule supprimé avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule non trouvé")
     })
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -78,10 +79,10 @@ public class VehiculeController {
 
     @Operation(summary = "Affecter un équipement à un véhicule", description = "Associe un équipement existant à un véhicule")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Équipement affecté au véhicule avec succès"),
-        @ApiResponse(responseCode = "404", description = "Véhicule ou équipement non trouvé")
+            @ApiResponse(responseCode = "200", description = "Équipement affecté au véhicule avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule ou équipement non trouvé")
     })
-    @PutMapping("/{idVehicule}/affecter-equipement/{idEquipement}")
+    @PutMapping("/affecterVehiculeAEquipement/{idVehicule}/{idEquipement}")
     public VehiculeDTO affecterVehiculeAEquipement(
             @PathVariable("idVehicule") Long idVehicule,
             @PathVariable("idEquipement") Long idEquipement) {
@@ -90,10 +91,10 @@ public class VehiculeController {
 
     @Operation(summary = "Affecter une maintenance à un véhicule", description = "Crée une opération de maintenance et l'affecte au véhicule selon son immatriculation")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Maintenance affectée au véhicule avec succès"),
-        @ApiResponse(responseCode = "404", description = "Véhicule non trouvé")
+            @ApiResponse(responseCode = "200", description = "Maintenance affectée au véhicule avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule non trouvé")
     })
-    @PostMapping("/affecter-maintenance")
+    @PostMapping("/affecterMaintenanceAvehicule")
     public VehiculeDTO affecterMaintenanceAvehicule(
             @RequestParam("description") String description,
             @RequestParam("immatriculation") String immatriculation) {

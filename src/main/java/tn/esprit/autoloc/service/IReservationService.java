@@ -8,11 +8,17 @@ import java.util.List;
 
 public interface IReservationService {
     List<ReservationDTO> retrieveAllReservations();
+
     ReservationDTO addReservation(ReservationDTO reservationDTO);
+
     ReservationDTO updateReservation(ReservationDTO reservationDTO);
+
     ReservationDTO retrieveReservation(Long idReservation);
+
     void removeReservation(Long idReservation);
 
     ReservationResponseDTO affecterReservationAClient(Long idReservation, String nom, String prenom);
+
+    ReservationResponseDTO affecterReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO);
     ReservationResponseDTO creerReservationEtContratAssocie(ReservationWithContratRequestDTO requestDTO);
 }
