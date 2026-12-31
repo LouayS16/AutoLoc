@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.domain.StatutVehicule;
@@ -120,5 +121,17 @@ public class VehiculeServiceImpl implements IVehiculeService {
         Vehicule saved = vehiculeRepository.save(vehicule);
 
         return vehiculeMapper.toDto(saved);
+    }
+
+    @Override
+    public List<VehiculeDTO> getVehiculesDisponibles(
+            String ville, CategorieVehicule categorie, LocalDate dateDebut, LocalDate dateFin) {
+        if (dateDebut != null && dateFin != null && dateDebut.isAfter(dateFin)) {
+            throw new IllegalArgumentException("La date de début doit être antérieure ou égale à la date de fin");
+        }
+        return vehiculeRepository.findVehiculesDisponibles(ville, categorie, dateDebut, dateFin)
+                .stream()
+                .map(vehiculeMapper::toDto)
+                .collect(Collectors.toList());
     }
 }

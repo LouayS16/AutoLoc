@@ -13,6 +13,7 @@ import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -117,5 +118,26 @@ public class ContratServiceImpl implements IContratService {
 
         Contrat saved = contratRepository.save(contrat);
         return contratMapper.toDto(saved);
+    }
+
+    @Override
+    public List<ContratDTO> getContratsByClientNomAndPrenom(String nom, String prenom) {
+        return contratRepository.findByReservationClientNomAndReservationClientPrenom(nom, prenom)
+                .stream()
+                .map(contratMapper::toDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<ContratDTO> getContratsArrivantAEcheance(int heures) {
+        if (heures < 0) {
+            throw new IllegalArgumentException("Le nombre d'heures doit être positif ou nul");
+        }
+        LocalDate today = LocalDate.now();
+        LocalDate endDate = LocalDateTime.now().plusHours(heures).toLocalDate();
+        return contratRepository.findContratsArrivantAEcheance(today, endDate)
+                .stream()
+                .map(contratMapper::toDto)
+                .collect(Collectors.toList());
     }
 }

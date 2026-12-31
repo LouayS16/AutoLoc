@@ -68,7 +68,7 @@ public class AffectationServicesTest {
         // Dynamic Proxy pour ClientRepository
         ClientRepository clientRepo = (ClientRepository) Proxy.newProxyInstance(
                 ClientRepository.class.getClassLoader(),
-                new Class<?>[]{ClientRepository.class},
+                new Class<?>[] { ClientRepository.class },
                 (proxy, method, args) -> {
                     String name = method.getName();
                     if ("findFirstByNomAndPrenom".equals(name) || "findByNomAndPrenom".equals(name)) {
@@ -84,13 +84,12 @@ public class AffectationServicesTest {
                         return id.equals(1L) ? Optional.of(testClient) : Optional.empty();
                     }
                     return null;
-                }
-        );
+                });
 
         // Dynamic Proxy pour VehiculeRepository
         VehiculeRepository vehiculeRepo = (VehiculeRepository) Proxy.newProxyInstance(
                 VehiculeRepository.class.getClassLoader(),
-                new Class<?>[]{VehiculeRepository.class},
+                new Class<?>[] { VehiculeRepository.class },
                 (proxy, method, args) -> {
                     String name = method.getName();
                     if ("findById".equals(name)) {
@@ -105,13 +104,12 @@ public class AffectationServicesTest {
                         return args[0];
                     }
                     return null;
-                }
-        );
+                });
 
         // Dynamic Proxy pour ReservationRepository
         ReservationRepository reservationRepo = (ReservationRepository) Proxy.newProxyInstance(
                 ReservationRepository.class.getClassLoader(),
-                new Class<?>[]{ReservationRepository.class},
+                new Class<?>[] { ReservationRepository.class },
                 (proxy, method, args) -> {
                     String name = method.getName();
                     if ("findById".equals(name)) {
@@ -134,13 +132,12 @@ public class AffectationServicesTest {
                         return r;
                     }
                     return null;
-                }
-        );
+                });
 
         // Dynamic Proxy pour ContratRepository
         ContratRepository contratRepo = (ContratRepository) Proxy.newProxyInstance(
                 ContratRepository.class.getClassLoader(),
-                new Class<?>[]{ContratRepository.class},
+                new Class<?>[] { ContratRepository.class },
                 (proxy, method, args) -> {
                     String name = method.getName();
                     if ("findByReservation".equals(name) || "findByReservationIdReservation".equals(name)) {
@@ -154,13 +151,12 @@ public class AffectationServicesTest {
                         return c;
                     }
                     return null;
-                }
-        );
+                });
 
         // Dynamic Proxy pour EquipementRepository
         EquipementRepository equipementRepo = (EquipementRepository) Proxy.newProxyInstance(
                 EquipementRepository.class.getClassLoader(),
-                new Class<?>[]{EquipementRepository.class},
+                new Class<?>[] { EquipementRepository.class },
                 (proxy, method, args) -> {
                     String name = method.getName();
                     if ("findById".equals(name)) {
@@ -168,13 +164,12 @@ public class AffectationServicesTest {
                         return id.equals(2L) ? Optional.of(testEquipement) : Optional.empty();
                     }
                     return null;
-                }
-        );
+                });
 
         // Dynamic Proxy pour MaintenanceRepository
         MaintenanceRepository maintenanceRepo = (MaintenanceRepository) Proxy.newProxyInstance(
                 MaintenanceRepository.class.getClassLoader(),
-                new Class<?>[]{MaintenanceRepository.class},
+                new Class<?>[] { MaintenanceRepository.class },
                 (proxy, method, args) -> {
                     String name = method.getName();
                     if ("save".equals(name)) {
@@ -183,8 +178,7 @@ public class AffectationServicesTest {
                         return m;
                     }
                     return null;
-                }
-        );
+                });
 
         ReservationServiceImpl resServiceImpl = new ReservationServiceImpl();
         VehiculeServiceImpl vehServiceImpl = new VehiculeServiceImpl();

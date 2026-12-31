@@ -3,11 +3,13 @@ package tn.esprit.autoloc.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.dto.AgenceChiffreAffairesDTO;
 import tn.esprit.autoloc.dto.AgenceDTO;
 import tn.esprit.autoloc.mapper.AgenceMapper;
 import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -58,5 +60,18 @@ public class AgenceServiceImpl implements IAgenceService {
             throw new ResourceNotFoundException("Agence non trouvée avec l'identifiant : " + idAgence);
         }
         agenceRepository.deleteById(idAgence);
+    }
+
+    @Override
+    public List<AgenceDTO> getAgencesByContratMontantSuperieur(BigDecimal montant) {
+        return agenceRepository.findDistinctByVehiculesReservationsContratMontantTotalGreaterThan(montant)
+                .stream()
+                .map(agenceMapper::toDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<AgenceChiffreAffairesDTO> getChiffreAffairesParAgence() {
+        return agenceRepository.calculateChiffreAffairesParAgence();
     }
 }

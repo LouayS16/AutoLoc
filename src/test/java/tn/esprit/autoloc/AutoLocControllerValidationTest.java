@@ -11,8 +11,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
+import tn.esprit.autoloc.dto.AgenceChiffreAffairesDTO;
 import tn.esprit.autoloc.dto.AgenceDTO;
 import tn.esprit.autoloc.dto.ClientDTO;
+import tn.esprit.autoloc.dto.TopClientDTO;
 import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 import tn.esprit.autoloc.service.IClientService;
@@ -109,6 +111,11 @@ public class AutoLocControllerValidationTest {
             public List<ClientDTO> addClients(List<ClientDTO> clients) {
                 return clients;
             }
+
+            @Override
+            public List<TopClientDTO> getTop5ClientsByReservations() {
+                return Collections.emptyList();
+            }
         };
 
         // Stub pour IVehiculeService
@@ -147,6 +154,12 @@ public class AutoLocControllerValidationTest {
             public VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation) {
                 return null;
             }
+
+            @Override
+            public List<VehiculeDTO> getVehiculesDisponibles(
+                    String ville, CategorieVehicule categorie, LocalDate dateDebut, LocalDate dateFin) {
+                return Collections.emptyList();
+            }
         };
 
         // Stub pour IAgenceService
@@ -174,6 +187,16 @@ public class AutoLocControllerValidationTest {
 
             @Override
             public void removeAgence(Long idAgence) {
+            }
+
+            @Override
+            public List<AgenceDTO> getAgencesByContratMontantSuperieur(BigDecimal montant) {
+                return Collections.emptyList();
+            }
+
+            @Override
+            public List<AgenceChiffreAffairesDTO> getChiffreAffairesParAgence() {
+                return Collections.emptyList();
             }
         };
 

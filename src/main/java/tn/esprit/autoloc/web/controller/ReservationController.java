@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.dto.ReservationDTO;
@@ -13,6 +14,7 @@ import tn.esprit.autoloc.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.dto.ReservationWithContratRequestDTO;
 import tn.esprit.autoloc.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Réservations", description = "API de gestion des réservations de véhicules")
@@ -103,5 +105,19 @@ public class ReservationController {
     public ReservationResponseDTO affecterReservationEtContratAssocie(
             @Valid @RequestBody ReservationWithContratRequestDTO requestDTO) {
         return reservationService.affecterReservationEtContratAssocie(requestDTO);
+    }
+
+    @Operation(summary = "Rechercher les réservations d'un client pour un véhicule entre deux dates", description = "Requête Keyword : retourne les réservations d'un client et d'un véhicule donnés dont dateFin est comprise entre deux dates, triées par dateFin décroissante")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liste des réservations récupérée avec succès"),
+            @ApiResponse(responseCode = "400", description = "Intervalle de dates invalide")
+    })
+    @GetMapping("/search")
+    public List<ReservationDTO> getReservationsByClientAndVehiculeBetweenDates(
+            @RequestParam("idClient") Long idClient,
+            @RequestParam("idVehicule") Long idVehicule,
+            @RequestParam("dateDebut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam("dateFin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return reservationService.getReservationsByClientAndVehiculeBetweenDates(idClient, idVehicule, dateDebut, dateFin);
     }
 }

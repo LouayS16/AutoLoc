@@ -1,9 +1,11 @@
 package tn.esprit.autoloc.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.dto.ClientDTO;
+import tn.esprit.autoloc.dto.TopClientDTO;
 import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.ClientRepository;
 import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
@@ -69,5 +71,10 @@ public class ClientServiceImpl implements IClientService {
         return saved.stream()
                 .map(clientMapper::toDto)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<TopClientDTO> getTop5ClientsByReservations() {
+        return clientRepository.findTopClientsByReservations(PageRequest.of(0, 5));
     }
 }

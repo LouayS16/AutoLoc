@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.dto.ClientDTO;
+import tn.esprit.autoloc.dto.TopClientDTO;
 import tn.esprit.autoloc.service.IClientService;
 
 import java.util.List;
@@ -85,5 +86,14 @@ public class ClientController {
     @ResponseStatus(HttpStatus.CREATED)
     public List<ClientDTO> addClients(@Valid @RequestBody List<ClientDTO> clients) {
         return clientService.addClients(clients);
+    }
+
+    @Operation(summary = "Top 5 des clients par nombre de réservations", description = "Requête JPQL : retourne les 5 clients ayant effectué le plus grand nombre de réservations")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Top 5 clients récupéré avec succès")
+    })
+    @GetMapping("/top5-reservations")
+    public List<TopClientDTO> getTop5ClientsByReservations() {
+        return clientService.getTop5ClientsByReservations();
     }
 }

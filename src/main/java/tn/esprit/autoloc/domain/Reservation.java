@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -39,4 +40,8 @@ public class Reservation {
     @ManyToOne
     @JoinColumn(name = "idClient", nullable = false)
     private Client client;
+
+    @JsonIgnore
+    @OneToOne(mappedBy = "reservation")
+    private Contrat contrat;
 }

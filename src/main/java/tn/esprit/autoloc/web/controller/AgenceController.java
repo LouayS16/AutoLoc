@@ -8,9 +8,11 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.dto.AgenceChiffreAffairesDTO;
 import tn.esprit.autoloc.dto.AgenceDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "Agences", description = "API de gestion des agences de location")
@@ -74,5 +76,23 @@ public class AgenceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeAgence(@PathVariable("id") Long id) {
         agenceService.removeAgence(id);
+    }
+
+    @Operation(summary = "Agences ayant un contrat supérieur à un montant donné", description = "Requête Keyword : retourne la liste des agences possédant au moins un contrat dont le montant total dépasse le seuil fourni")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liste des agences récupérée avec succès")
+    })
+    @GetMapping("/contrat-montant-superieur")
+    public List<AgenceDTO> getAgencesByContratMontantSuperieur(@RequestParam("montant") BigDecimal montant) {
+        return agenceService.getAgencesByContratMontantSuperieur(montant);
+    }
+
+    @Operation(summary = "Chiffre d'affaires par agence", description = "Requête JPQL : calcule la somme des montants des contrats pour chaque agence")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Chiffre d'affaires par agence calculé avec succès")
+    })
+    @GetMapping("/chiffre-affaires")
+    public List<AgenceChiffreAffairesDTO> getChiffreAffairesParAgence() {
+        return agenceService.getChiffreAffairesParAgence();
     }
 }

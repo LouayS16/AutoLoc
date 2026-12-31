@@ -6,11 +6,14 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.service.IVehiculeService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Véhicules", description = "API de gestion du parc de véhicules")
@@ -99,5 +102,19 @@ public class VehiculeController {
             @RequestParam("description") String description,
             @RequestParam("immatriculation") String immatriculation) {
         return vehiculeService.affecterMaintenanceAvehicule(description, immatriculation);
+    }
+
+    @Operation(summary = "Rechercher les véhicules disponibles", description = "Requête JPQL : retourne les véhicules disponibles pour une ville, une catégorie et une période données sans réservation chevauchante")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liste des véhicules disponibles récupérée avec succès"),
+            @ApiResponse(responseCode = "400", description = "Paramètres de recherche invalides")
+    })
+    @GetMapping("/disponibles")
+    public List<VehiculeDTO> getVehiculesDisponibles(
+            @RequestParam("ville") String ville,
+            @RequestParam("categorie") CategorieVehicule categorie,
+            @RequestParam("dateDebut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam("dateFin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return vehiculeService.getVehiculesDisponibles(ville, categorie, dateDebut, dateFin);
     }
 }

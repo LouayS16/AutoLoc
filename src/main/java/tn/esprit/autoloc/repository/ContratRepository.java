@@ -16,6 +16,9 @@ public interface ContratRepository extends JpaRepository<Contrat, Long> {
     Optional<Contrat> findByReservation(Reservation reservation);
     Optional<Contrat> findByReservationIdReservation(Long idReservation);
 
+    // Keyword query: contrats d'un client par nom et prénom
+    List<Contrat> findByReservationClientNomAndReservationClientPrenom(String nom, String prenom);
+
     @Query("SELECT c FROM Contrat c JOIN c.reservation r " +
            "WHERE c.valide = true " +
            "AND r.statut NOT IN (tn.esprit.autoloc.domain.StatutReservation.ANNULEE, tn.esprit.autoloc.domain.StatutReservation.TERMINEE) " +
